@@ -1,31 +1,14 @@
 
 locals {
-  compute_profiles = {
-    free = {
-      cpu    = 1
-      memory = 1
-    }
-    test = {
-      cpu    = 2
-      memory = 2
-    }
-    prod = {
-      cpu    = 4
-      memory = 16
-    }
-  }
-
-  selected_profile = local.compute_profiles[var.compute_spec]
+  selected_profile = var.compute_profiles[var.compute_spec]
 }
-
-
 
 resource "oci_core_instance" "this" {
   compartment_id      = var.compartment_id
   availability_domain = var.availability_domain
 
-  display_name = var.instance_name
-  shape = var.instance_shape
+  display_name = local.selected_profile.instance_name
+  shape        = local.selected_profile.instance_shape
 
   shape_config {
     ocpus         = local.selected_profile.cpu

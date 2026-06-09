@@ -3,11 +3,8 @@ variable "availability_domain" {}
 
 variable "subnet_id" {}
 
- variable "instance_name" {}
- variable "instance_shape" {}
-## variable "ocpus" {}
-## variable "memory_in_gbs" {}
 variable "compute_spec" {}
+variable "compute_profiles" {}
 variable "image_ocid" {}
 
 variable "assign_public_ip" {

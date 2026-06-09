@@ -1,7 +1,4 @@
-## variable "tenancy_ocid" {}
-## variable "user_ocid" {}
-## variable "fingerprint" {}
-## variable "private_key_path" {}
+
 variable "region" {}
 
 variable "compartment_id" {}
@@ -9,11 +6,7 @@ variable "availability_domain" {}
 
 variable "subnet_id" {}
 
-variable "instance_name" {}
-variable "instance_shape" {}
-## variable "ocpus" {}
-## variable "memory_in_gbs" {}
-
+variable "compute_profiles" {}
 variable "compute_spec" {
   type = string
 
